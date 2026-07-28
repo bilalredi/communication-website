@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Responsive fine-tuning
+   Most components set their own breakpoints alongside their rules in
+   style.css (mobile-first is baked into the component). This file covers
+   cross-cutting adjustments that don't belong to one component.
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .hero-stats { gap: 1.2rem; }
+  .stats-grid { gap: 1rem; }
+}
+
+@media (max-width: 760px) {
+  :root { --header-h: 72px; }
+  .section { padding-block: 2.8rem; }
+  .hero h1 { font-size: var(--step-3); }
+  .leader-block, .split-layout { gap: 1.8rem; }
+  .partners-row { justify-content: center; }
+  .partner-badge { width: calc(50% - 0.75rem); }
+  .cta-band { padding-block: 2.6rem; }
+}
+
+@media (max-width: 480px) {
+  .container { width: min(100% - 1.6rem, var(--container)); }
+  h1 { font-size: var(--step-3); }
+  .hero-actions .btn, .cta-actions .btn { width: 100%; justify-content: center; }
+  .hero-actions, .cta-actions { flex-direction: column; }
+  .topbar-info span:first-child { display: none; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .partner-badge { width: 100%; }
+}
+
+/* Touch target comfort on small pointers */
+@media (pointer: coarse) {
+  .btn, .filter-bar button, .nav-search-btn, .nav-toggle, .back-to-top { min-height: 44px; }
+}
+
+/* Landscape phones: keep hero from overwhelming the viewport */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero-inner { padding-block: 2rem; }
+}
